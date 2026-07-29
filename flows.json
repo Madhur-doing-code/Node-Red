@@ -1,0 +1,203 @@
+[
+    {
+        "id": "a7f62b544f4b9213",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "locked": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9ede68c52be02c7e",
+        "type": "mqtt in",
+        "z": "a7f62b544f4b9213",
+        "name": "tempNode",
+        "topic": "tempNode",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "77ee2e2f2c46bdbc",
+                "f9c93fa7391af304"
+            ]
+        ]
+    },
+    {
+        "id": "77ee2e2f2c46bdbc",
+        "type": "debug",
+        "z": "a7f62b544f4b9213",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 200,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "f9c93fa7391af304",
+        "type": "ui_gauge",
+        "z": "a7f62b544f4b9213",
+        "name": "",
+        "group": "a9adc904a4ca9e15",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "temp",
+        "label": "C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "255",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 390,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "1137f69c837f1fd1",
+        "type": "mqtt in",
+        "z": "a7f62b544f4b9213",
+        "name": "humNode",
+        "topic": "humiNode",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 280,
+        "wires": [
+            [
+                "f3b3bf6e567d9b93",
+                "f2e0037105aee51c"
+            ]
+        ]
+    },
+    {
+        "id": "f3b3bf6e567d9b93",
+        "type": "debug",
+        "z": "a7f62b544f4b9213",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 180,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "f2e0037105aee51c",
+        "type": "ui_gauge",
+        "z": "a7f62b544f4b9213",
+        "name": "",
+        "group": "a9adc904a4ca9e15",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 380,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "5bc5ff74c9219605",
+        "type": "mqtt-broker",
+        "name": "broker.hivemq.com",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a9adc904a4ca9e15",
+        "type": "ui_group",
+        "name": "sensors",
+        "tab": "35371313a803a51d",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "35371313a803a51d",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "9dbcf3731a62870e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
