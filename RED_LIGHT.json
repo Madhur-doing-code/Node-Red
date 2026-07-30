@@ -1,0 +1,518 @@
+[
+    {
+        "id": "77512e8416c3929f",
+        "type": "tab",
+        "label": "Traffic Dashboard",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "ad41649af53ee5e5",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "Red",
+        "topic": "stop",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 340,
+        "wires": [
+            [
+                "449c00a5fa1bfe9f",
+                "8087f1aa6b2cb663",
+                "b3e3e3753229ba2d"
+            ]
+        ]
+    },
+    {
+        "id": "d451439adba51f92",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "Yellow",
+        "topic": "slow",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "137d04ef1ac45c97",
+                "8087f1aa6b2cb663",
+                "56994665e4782a0e"
+            ]
+        ]
+    },
+    {
+        "id": "fb7e3c9765ad202d",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "Green",
+        "topic": "go",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 460,
+        "wires": [
+            [
+                "90a892e6d2a7fd06",
+                "8087f1aa6b2cb663"
+            ]
+        ]
+    },
+    {
+        "id": "758ad93fd489c792",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "State",
+        "topic": "state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 520,
+        "wires": [
+            [
+                "f326a3e47ce14ddf",
+                "8087f1aa6b2cb663",
+                "1366dbcaec5c9d7d",
+                "45addc955bf61ba2"
+            ]
+        ]
+    },
+    {
+        "id": "11746ae9c0276f92",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "Distance",
+        "topic": "distance",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 580,
+        "wires": [
+            [
+                "d4bbf6fbfd843c12",
+                "8087f1aa6b2cb663",
+                "1195b85220f78930"
+            ]
+        ]
+    },
+    {
+        "id": "5a694443199f597c",
+        "type": "mqtt in",
+        "z": "77512e8416c3929f",
+        "name": "Timer",
+        "topic": "timer",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5bc5ff74c9219605",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 640,
+        "wires": [
+            [
+                "ddb4856fbe4c767c",
+                "8087f1aa6b2cb663",
+                "04019b30bafa50ce"
+            ]
+        ]
+    },
+    {
+        "id": "8087f1aa6b2cb663",
+        "type": "function",
+        "z": "77512e8416c3929f",
+        "name": "Timestamp",
+        "func": "msg.payload = new Date().toLocaleString();\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 740,
+        "wires": [
+            [
+                "42267213b58fc30f"
+            ]
+        ]
+    },
+    {
+        "id": "449c00a5fa1bfe9f",
+        "type": "ui-led",
+        "z": "77512e8416c3929f",
+        "name": "Red LED",
+        "group": "group1",
+        "width": "",
+        "height": "",
+        "label": "RED",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#444444"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#ff0000"
+            }
+        ],
+        "showBorder": false,
+        "showGlow": false,
+        "x": 520,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "137d04ef1ac45c97",
+        "type": "ui-led",
+        "z": "77512e8416c3929f",
+        "name": "Yellow LED",
+        "group": "group1",
+        "width": "",
+        "height": "",
+        "label": "YELLOW",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#444444"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#ffff00"
+            }
+        ],
+        "showBorder": false,
+        "showGlow": false,
+        "x": 530,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "90a892e6d2a7fd06",
+        "type": "ui-led",
+        "z": "77512e8416c3929f",
+        "name": "Green LED",
+        "group": "group1",
+        "width": "",
+        "height": "",
+        "label": "GREEN",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#444444"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#00ff00"
+            }
+        ],
+        "showBorder": false,
+        "showGlow": false,
+        "x": 530,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "f326a3e47ce14ddf",
+        "type": "ui-text",
+        "z": "77512e8416c3929f",
+        "group": "group1",
+        "label": "Current State",
+        "format": "{{msg.payload}}",
+        "x": 530,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "d4bbf6fbfd843c12",
+        "type": "ui-text",
+        "z": "77512e8416c3929f",
+        "group": "group1",
+        "order": "",
+        "width": "",
+        "height": "",
+        "name": "",
+        "label": "Distance",
+        "format": "{{msg.payload}} cm",
+        "layout": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 520,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "ddb4856fbe4c767c",
+        "type": "ui-text",
+        "z": "77512e8416c3929f",
+        "group": "group1",
+        "label": "Timer",
+        "format": "{{msg.payload}} s",
+        "x": 510,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "42267213b58fc30f",
+        "type": "ui-text",
+        "z": "77512e8416c3929f",
+        "group": "group1",
+        "order": "",
+        "width": "",
+        "height": "",
+        "name": "",
+        "label": "Last Updated",
+        "format": "{{msg.payload}}",
+        "layout": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "b3e3e3753229ba2d",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "56994665e4782a0e",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "45addc955bf61ba2",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "1366dbcaec5c9d7d",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "1195b85220f78930",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "04019b30bafa50ce",
+        "type": "debug",
+        "z": "77512e8416c3929f",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "5bc5ff74c9219605",
+        "type": "mqtt-broker",
+        "name": "broker.hivemq.com",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "group1",
+        "type": "ui-group",
+        "name": "Traffic Monitor",
+        "page": "page1",
+        "width": 6,
+        "height": 10,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "page1",
+        "type": "ui-page",
+        "name": "Traffic",
+        "ui": "ebf7a586dfc7a588",
+        "path": "/traffic",
+        "icon": "",
+        "layout": "grid",
+        "theme": "",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ebf7a586dfc7a588",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "98929ce811377963",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard-2-ui-led": "1.1.0",
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
